@@ -1,5 +1,5 @@
-const CACHE = "nada-v9";
-const SHELL = ["/", "/index.html", "/assets/css/app.css", "/assets/js/app.js", "/assets/js/store.js", "/assets/js/art.js",
+const CACHE = "nada-v10";
+const SHELL = ["/", "/index.html", "/assets/css/app.css", "/assets/js/app.js", "/assets/js/store.js", "/assets/js/art.js", "/assets/js/photo.js", "/assets/js/data/photos.js",
   "/assets/js/ui/components.js", "/assets/js/ui/home.js", "/assets/js/ui/shop.js", "/assets/js/ui/product.js",
   "/assets/js/ui/cart.js", "/assets/js/ui/account.js", "/assets/js/ui/admin.js", "/assets/js/ui/state.js",
   "/assets/js/data/catalog.js", "/assets/js/data/catalog2.js", "/assets/js/data/i18n.js", "/assets/js/data/index.js",

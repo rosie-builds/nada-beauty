@@ -43,6 +43,14 @@ ul{margin:0;padding-inline-start:18px}
 .ico{width:20px;height:20px;flex:0 0 auto}
 .ico--xl{width:44px;height:44px}
 .art-svg{width:100%;height:100%;display:block}
+/* real product photography */
+.art-img{width:100%;height:100%;object-fit:cover;display:block;background:var(--surface-2)}
+.card__media .art-img{transition:transform .8s var(--ease),filter .5s}
+.card:hover .card__media .art-img{transform:scale(1.055)}
+.stage__item{aspect-ratio:1/1}
+.stage__item .art-img,.pdp__main .art-img,.thumb .art-img{border-radius:inherit}
+.pdp__main .art-img{object-position:center}
+
 
 /* ============ buttons ============ */
 .btn{

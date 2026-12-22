@@ -1,7 +1,7 @@
 import { t, state, money, allProducts, trashedProducts, productById, pName, catName, isAr, saveProduct, deleteProduct, restoreProduct, setOrderStatus, newProductId } from "../store.js";
 import { COUPONS } from "../data/i18n.js";
 import { CATEGORIES } from "../data/index.js";
-import { art } from "../art.js";
+import { smallPhoto } from "../photo.js";
 import { icon } from "./components.js";
 import { ui } from "./state.js";
 
@@ -73,7 +73,7 @@ function productsTab() {
   return `${editing !== null ? productForm(editing === "new" ? null : productById(editing)) : ""}
     <div class="prow prow--head"><span></span><span>${isAr() ? "المنتج" : "Product"}</span><span>${t("admin_cat")}</span><span>${t("admin_price")}</span><span>${t("admin_stock")}</span><span></span></div>
     ${allProducts().map(p => `<div class="prow">
-      <span class="prow__art">${art(p)}</span>
+      <span class="prow__art">${smallPhoto(p, "44px")}</span>
       <span><b>${pName(p)}</b><i>${p.slug}</i></span>
       <span>${catName(p.cat)}</span>
       <span>${money(p.price)}</span>
@@ -105,7 +105,7 @@ function trashTab() {
   if (!list.length) return `<p class="muted">${t("admin_empty_trash")}</p>`;
   return `<div class="prow prow--head"><span></span><span>${isAr() ? "المنتج" : "Product"}</span><span>${t("admin_cat")}</span><span>${t("admin_price")}</span><span></span><span></span></div>
     ${list.map(p => `<div class="prow">
-      <span class="prow__art">${art(p)}</span>
+      <span class="prow__art">${smallPhoto(p, "44px")}</span>
       <span><b>${pName(p)}</b></span>
       <span>${catName(p.cat)}</span>
       <span>${money(p.price)}</span><span></span>

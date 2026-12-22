@@ -1,6 +1,6 @@
 import { t, allProducts, pName, catName, money, isAr, addToCart, toast, priceFor, state } from "../store.js";
 import { CATEGORIES } from "../data/index.js";
-import { art, editorialArt } from "../art.js";
+import { photo, catPhoto } from "../photo.js";
 import { productCard, icon, marquee, editorialTile } from "./components.js";
 import { ui } from "./state.js";
 
@@ -14,9 +14,9 @@ function heroStage() {
     <div class="stage__ring stage__ring--3"></div>
     <span class="stage__orb"></span>
     <div class="stage__glow"></div>
-    <figure class="stage__item stage__item--a" data-depth="18">${art(items[0] || {}, { label: "serum" })}</figure>
-    <figure class="stage__item stage__item--b" data-depth="34">${art(items[1] || {}, { label: "lipstick" })}</figure>
-    <figure class="stage__item stage__item--c" data-depth="26">${art(items[2] || {}, { label: "fragrance" })}</figure>
+    <figure class="stage__item stage__item--a" data-depth="18">${photo(items[0] || {}, { alt: "NĀDA serum", sizes: "(max-width:900px) 44vw, 280px", eager: true })}</figure>
+    <figure class="stage__item stage__item--b" data-depth="34">${photo(items[1] || {}, { alt: "NĀDA lipstick", sizes: "(max-width:900px) 30vw, 200px", eager: true })}</figure>
+    <figure class="stage__item stage__item--c" data-depth="26">${photo(items[2] || {}, { alt: "NĀDA fragrance", sizes: "(max-width:900px) 34vw, 230px", eager: true })}</figure>
     <div class="stage__badge"><b>30</b><span>${isAr() ? "منتج" : "products"}</span></div>
     <div class="stage__chip stage__chip--1">${isAr() ? "ماء أولا" : "water first"}</div>
     <div class="stage__chip stage__chip--2">${isAr() ? "ألوان معدنية" : "mineral colour"}</div>
@@ -67,7 +67,7 @@ function cats() {
       </div>
       <div class="cats">
         ${CATEGORIES.map((c, i) => `<a class="cat reveal" href="/shop?cat=${c.id}" data-nav style="--i:${i};--h:${c.hue}">
-          <span class="cat__art">${art({ shape: c.id === "colour" ? "compact" : c.id === "fragrance" ? "flacon" : c.id === "body" ? "jar" : c.id === "hair" ? "bottle" : c.id === "sets" ? "set" : "dropper", hue: c.hue, name_en: c.en })}</span>
+          <span class="cat__art">${catPhoto(c.id, isAr() ? c.ar : c.en)}</span>
           <span class="cat__meta"><b>${catName(c.id)}</b><i>${isAr() ? c.blurb_ar : c.blurb_en}</i></span>
           <span class="cat__go">${icon("arrow")}</span>
         </a>`).join("")}
@@ -104,7 +104,7 @@ function colourEdit() {
         <a class="btn btn--solid" href="/product/${p.slug}" data-nav>${t("details")}${icon("arrow")}</a>
       </div>
       <div class="colour__art">
-        ${art(p, { color: p.shades[0].hex })}
+        ${photo(p, { shadeIndex: 0, alt: pName(p), sizes: "(max-width:900px) 60vw, 460px" })}
         <span class="colour__ring"></span>
       </div>
     </div>
@@ -126,7 +126,7 @@ function bundle() {
       <div class="bundle">
         <div class="bundle__pool">
           ${pool.map((p, i) => `<button class="pick ${ui.bundle.includes(p.id) ? "is-on" : ""}" data-act="bundle" data-id="${p.id}" style="--i:${i}">
-            <span class="pick__art">${art(p)}</span>
+            <span class="pick__art">${photo(p, { alt: pName(p), sizes: "140px" })}</span>
             <span class="pick__meta"><b>${pName(p)}</b><i>${money(priceFor(p, p.sizes[0].label))}</i></span>
             <span class="pick__tick">${icon("check")}</span>
           </button>`).join("")}

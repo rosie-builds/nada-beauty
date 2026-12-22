@@ -1,9 +1,9 @@
 import { t, state, money, subtotal, discount, shippingCost, orderTotal, productById, pName, catName, isAr, shadeName, couponObj } from "../store.js";
-import { art } from "../art.js";
+import { smallPhoto } from "../photo.js";
 import { icon } from "./components.js";
 import { ui } from "./state.js";
 
-function lineArt(p, color) { return p ? art(p, { color }) : ""; }
+function lineArt(p, color) { return p ? smallPhoto(p, "56px") : ""; }
 
 export function cartPage() {
   const lines = state.cart;
@@ -133,7 +133,7 @@ export function checkoutPage() {
           ${state.cart.map(l => {
             const p = productById(l.id); if (!p) return "";
             return `<div class="sum__line">
-              <span class="sum__art">${art(p)}</span>
+              <span class="sum__art">${smallPhoto(p, "44px")}</span>
               <span class="sum__name">${pName(p)}<i>${l.size} · ×${l.qty}</i></span>
               <b>${money(l.price * l.qty)}</b>
             </div>`;

@@ -1,5 +1,5 @@
 import { t, allProducts, pName, pShort, pDesc, pHow, catName, money, priceFor, isAr, shadeName, inWishlist } from "../store.js";
-import { art, editorialArt } from "../art.js";
+import { pdpImage, gallerySize } from "../photo.js";
 import { productCard, icon } from "./components.js";
 import { ui } from "./state.js";
 
@@ -16,11 +16,9 @@ export function productPage(slug) {
       <nav class="crumbs"><a href="/shop" data-nav>${t("nav_shop")}</a><span>/</span><a href="/shop?cat=${p.cat}" data-nav>${catName(p.cat)}</a><span>/</span><b>${pName(p)}</b></nav>
       <div class="pdp__in">
         <div class="pdp__gal">
-          <figure class="pdp__main" id="pdpMain">${art(p, { color: accent })}</figure>
+          <figure class="pdp__main" id="pdpMain">${pdpImage(p, 0, ui.pdp.shade)}</figure>
           <div class="pdp__thumbs">
-            <button class="thumb is-on" data-act="thumb" data-i="0">${art(p, { color: accent })}</button>
-            <button class="thumb" data-act="thumb" data-i="1">${art(p, { hue: (p.hue + 26) % 360, color: accent })}</button>
-            <button class="thumb" data-act="thumb" data-i="2">${editorialArt(3, p.hue)}</button>
+            ${Array.from({ length: gallerySize(p) }, (_, i) => `<button class="thumb ${i === 0 ? "is-on" : ""}" data-act="thumb" data-i="${i}">${pdpImage(p, i, ui.pdp.shade)}</button>`).join("")}
           </div>
         </div>
         <div class="pdp__info">

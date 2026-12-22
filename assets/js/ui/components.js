@@ -1,5 +1,5 @@
 import { t, state, money, cartCount, pName, pShort, catName, priceFor, inWishlist, isAr } from "../store.js";
-import { art, editorialArt } from "../art.js";
+import { photo, editorialPhoto } from "../photo.js";
 import { CATEGORIES } from "../data/index.js";
 
 const P = {
@@ -33,7 +33,7 @@ export function productCard(p, i = 0) {
   const sw = (p.shades || []).slice(0, 6).map(s => `<i class="dot" style="--c:${s.hex}"></i>`).join("");
   return `<article class="card reveal" style="--i:${i % 8}">
     <a class="card__media" href="/product/${p.slug}" data-nav aria-label="${pName(p)}">
-      ${art(p)}
+      ${photo(p, { alt: pName(p), sizes: "(max-width:700px) 92vw, 340px" })}
       ${badge}
       <span class="card__glow"></span>
     </a>
@@ -144,5 +144,5 @@ export function infoModal() {
 }
 
 export function editorialTile(hue, i) {
-  return `<figure class="ed reveal" style="--i:${i}">${editorialArt(i, hue)}<figcaption>${isAr() ? "من المعمل" : "Studio note"} 0${i + 1}</figcaption></figure>`;
+  return `<figure class="ed reveal" style="--i:${i}">${editorialPhoto(i, isAr() ? "لمسة من الاستوديو" : "Studio note")}<figcaption>${isAr() ? "من المعمل" : "Studio note"} 0${i + 1}</figcaption></figure>`;
 }

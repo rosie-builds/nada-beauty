@@ -7,7 +7,7 @@ import { cartPage, checkoutPage, orderPage } from "./ui/cart.js";
 import { accountPage, wishlistPage } from "./ui/account.js";
 import { adminPage } from "./ui/admin.js";
 import { ui, resetPdp } from "./ui/state.js";
-import { art as artFn, editorialArt } from "./art.js";
+import { pdpImage } from "./photo.js";
 
 const app = () => document.getElementById("app");
 
@@ -176,7 +176,7 @@ document.addEventListener("click", (e) => {
       if (p && main) {
         const i = Number(el.dataset.i);
         const shade = p.shades ? p.shades[ui.pdp.shade] : null;
-        main.innerHTML = i === 0 ? artOf(p, shade) : i === 1 ? artOf({ ...p, hue: (p.hue + 26) % 360 }, shade) : editorialOf(p);
+        main.innerHTML = pdpImage(p, i, ui.pdp.shade);
         document.querySelectorAll(".thumb").forEach(x => x.classList.remove("is-on"));
         el.classList.add("is-on");
       }
@@ -214,8 +214,6 @@ document.addEventListener("click", (e) => {
   }
 });
 
-function artOf(p, shade) { return artFn(p, { color: shade ? shade.hex : null }); }
-function editorialOf(p) { return editorialArt(3, p.hue); }
 
 document.addEventListener("change", (e) => {
   const el = e.target;
