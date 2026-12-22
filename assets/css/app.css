@@ -632,3 +632,7 @@ html[dir="rtl"] .crumb{transform:scaleX(-1)}
   .stage{width:min(380px,100%);height:auto;aspect-ratio:1/1;margin-inline:auto}
   .stage__item{aspect-ratio:1/1}
 }
+
+.credits{list-style:none;padding:0;margin:18px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px 22px}
+.credits li{display:flex;justify-content:space-between;gap:12px;font-size:.82rem;padding:7px 0;border-bottom:1px solid var(--line)}
+.credits li span{color:var(--muted);font-variant-numeric:tabular-nums}

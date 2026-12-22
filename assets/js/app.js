@@ -1,5 +1,5 @@
 import { state, save, t, setLang, setTheme, subscribe, addToCart, setQty, removeLine, applyCoupon, toggleWishlist, placeOrder, signIn, signOut, saveProduct, deleteProduct, restoreProduct, setOrderStatus, allProducts, productById, productBySlug, pName, isAr, toast, cartCount, newProductId } from "./store.js";
-import { header, footer, searchOverlay, infoModal, productCard, icon } from "./ui/components.js";
+import { creditsPage, header, footer, searchOverlay, infoModal, productCard, icon } from "./ui/components.js";
 import { homePage } from "./ui/home.js";
 import { shopPage, setsPage, filterProducts } from "./ui/shop.js";
 import { productPage } from "./ui/product.js";
@@ -45,6 +45,7 @@ function render(opts = {}) {
   else if (parts[0] === "order") { body = orderPage(parts[1]) || notFound(); title = t("co_done_t"); }
   else if (parts[0] === "account") { body = accountPage(); title = t("acct_title"); }
   else if (parts[0] === "wishlist") { body = wishlistPage(); title = t("wish_title"); }
+  else if (parts[0] === "credits") { body = creditsPage(); title = "Photo credits"; }
   else if (isAdmin) { body = adminPage(); title = t("admin_title"); }
   else body = notFound();
 

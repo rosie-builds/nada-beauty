@@ -1,5 +1,6 @@
 import { t, state, money, cartCount, pName, pShort, catName, priceFor, inWishlist, isAr } from "../store.js";
 import { photo, editorialPhoto } from "../photo.js";
+import { PHOTO_CREDITS } from "../data/photos.js";
 import { CATEGORIES } from "../data/index.js";
 
 const P = {
@@ -99,6 +100,7 @@ export function footer() {
         <a href="/wishlist" data-nav>${t("wishlist")}</a>
         <a href="/cart" data-nav>${t("cart")}</a>
         <button class="linkish" data-act="info">${t("footer_legal")}</button>
+        <a href="/credits" data-nav>${isAr() ? "حقوق الصور" : "Photo credits"}</a>
       </div>
       <div class="ftr__col ftr__col--news">
         <h4>${t("news_title")}</h4>
@@ -145,4 +147,15 @@ export function infoModal() {
 
 export function editorialTile(hue, i) {
   return `<figure class="ed reveal" style="--i:${i}">${editorialPhoto(i, isAr() ? "لمسة من الاستوديو" : "Studio note")}<figcaption>${isAr() ? "من المعمل" : "Studio note"} 0${i + 1}</figcaption></figure>`;
+}
+
+export function creditsPage() {
+  const rows = PHOTO_CREDITS.map(c => `<li><a href="${c.page}" target="_blank" rel="noopener">${c.by.replace(/^\/@/, "@")}</a><span>${c.file.replace(/^products\//, "").replace(/^editorial\//, "studio ").replace(/\.webp$/, "")}</span></li>`).join("");
+  return `<section class="page"><div class="wrap">
+    <nav class="crumbs"><a href="/" data-nav>${t("brandMark")}</a><span>/</span><b>${isAr() ? "حقوق الصور" : "Photo credits"}</b></nav>
+    <div class="sec__head"><div><h1 class="sec__h">${isAr() ? "حقوق الصور" : "Photo credits"}</h1>
+    <p class="sec__sub">${isAr() ? "كل الصور في المتجر صور حقيقية من Unsplash، مستخدمة تحت رخصة Unsplash: الاستخدام مجاني تجاري وغير تجاري من غير إذن. اسم المصور ورابط الصورة مذكورين تحت." : "Every product photograph in this store is a real photograph from Unsplash, used under the Unsplash License: free to use for commercial and non-commercial work, no permission needed. Photographer and photo page are listed below."}</p></div></div>
+    <ul class="credits">${rows}</ul>
+    <p class="muted sm">${isAr() ? "الصور مقصوصة ومصغرة ومحولة لـ webp وموجودة جوه الريبو نفسه، مفيش ربط مباشر بـ Unsplash." : "Images are cropped, resized to webp and stored inside this repo; nothing is hotlinked from Unsplash."}</p>
+  </div></section>`;
 }
